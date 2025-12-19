@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nefertiti Güzellik Merkezi | Zamansız Güzellik</title>
+    
+    <!-- Google Fonts: Lüks bir görünüm için Cinzel ve Lato fontları -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS (Hızlı stil ve layout için) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Özel Yapılandırma -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'nefertiti-gold': '#d4af37',
+                        'nefertiti-dark': '#0f0f0f',
+                        'nefertiti-cream': '#f9f9f5',
+                        'nefertiti-accent': '#aa8c2c'
+                    },
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        sans: ['Lato', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* --- CUSTOM CSS & ANIMATIONS --- */
+        body {
+            scroll-behavior: smooth;
+        }
+
+        /* Altın Gradient Metin Efekti */
+        .text-gold-gradient {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            animation: shine 4s linear infinite;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Altın Buton Efekti */
+        .btn-gold {
+            background: linear-gradient(45deg, #d4af37, #f1c40f);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-gold::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn-gold:hover::before {
+            left: 100%;
+        }
+
+        /* Scrollbar Özelleştirme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 4px;
+        }
+
+        /* Hero Image Zoom Efekti */
+        .hero-bg {
+            transition: transform 10s ease;
+        }
+        .hero-section:hover .hero-bg {
+            transform: scale(1.05);
+        }
+
+        /* Hizmet Kartları */
+        .service-card {
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.15);
+        }
+        .service-icon-wrapper {
+            transition: all 0.4s ease;
+        }
+        .service-card:hover .service-icon-wrapper {
+            transform: rotateY(180deg);
+            background-color: #d4af37;
+            color: #000;
+        }
+
+        /* Galeri Hover */
+        .gallery-overlay {
+            background: rgba(0, 0, 0, 0.7);
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .group:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Loader */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background-color: #0f0f0f;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+        .loader-content {
+            text-align: center;
+        }
+        .loader-line {
+            width: 0;
+            height: 2px;
+            background: #d4af37;
+            margin: 10px auto;
+            animation: lineExpand 1.5s ease-in-out forwards;
+        }
+        @keyframes lineExpand {
+            0% { width: 0; }
+            100% { width: 150px; }
+        }
+
+        /* Fade In Animation Class */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+    </style>
+</head>
+<body class="bg-nefertiti-cream font-sans text-gray-800 overflow-x-hidden">
+
+    <!-- Loader -->
+    <div id="loader">
+        <div class="loader-content">
+            <h1 class="text-4xl md:text-6xl text-nefertiti-gold font-serif tracking-widest">NEFERTİTİ</h1>
+            <div class="loader-line"></div>
+            <p class="text-white text-sm tracking-[0.5em] uppercase">Güzellik Merkezi</p>
+        </div>
+    </div>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/905551234567" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 px-4 lg:px-12 bg-transparent">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="group">
+                <div class="text-2xl md:text-3xl font-serif font-bold text-white group-hover:text-nefertiti-gold transition-colors duration-300">
+                    NEFERTİTİ
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="text-white hover:text-nefertiti-gold text-sm uppercase tracking-wider font-medium transition">Ana Sayfa</a>
+                <a href="#services" class="text-white hover:text-nefertiti-gold text-sm uppercase tracking-wider font-medium transition">Hizmetler</a>
+                <a href="#gallery" class="text-white hover:text-nefertiti-gold text-sm uppercase tracking-wider font-medium transition">Galeri</a>
+                <a href="#contact" class="text-white hover:text-nefertiti-gold text-sm uppercase tracking-wider font-medium transition">İletişim</a>
+                <a href="#contact" class="btn-gold text-black px-6 py-2 rounded-none font-bold uppercase tracking-wide text-sm hover:shadow-lg hover:shadow-yellow-500/20 transition-all">
+                    Randevu Al
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white text-2xl focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-black bg-opacity-95 z-40 transform translate-x-full transition-transform duration-300 flex flex-col items-center justify-center space-y-8 md:hidden">
+            <button id="close-menu-btn" class="absolute top-6 right-6 text-white text-3xl">
+                <i class="fas fa-times"></i>
+            </button>
+            <a href="#home" class="mobile-link text-2xl text-white font-serif hover:text-nefertiti-gold">Ana Sayfa</a>
+            <a href="#services" class="mobile-link text-2xl text-white font-serif hover:text-nefertiti-gold">Hizmetler</a>
+            <a href="#gallery" class="mobile-link text-2xl text-white font-serif hover:text-nefertiti-gold">Galeri</a>
+            <a href="#contact" class="mobile-link text-2xl text-white font-serif hover:text-nefertiti-gold">İletişim</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero-section relative h-screen overflow-hidden flex items-center justify-center text-center">
+        <!-- Background Image with Zoom Effect -->
+        <div class="hero-bg absolute inset-0 bg-cover bg-center bg-no-repeat" 
+             style="background-image: url('https://images.unsplash.com/photo-1560750588-73207b1ef5b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+        </div>
+        
+        <!-- Dark Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-black/80"></div>
+
+        <!-- Content -->
+        <div class="relative z-10 px-4 max-w-4xl mx-auto reveal active">
+            <div class="mb-4 inline-block border-t border-b border-nefertiti-gold py-2 px-6">
+                <span class="text-nefertiti-gold uppercase tracking-[0.3em] text-sm md:text-base font-bold">Premium Güzellik Deneyimi</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif font-bold text-white mb-6 leading-tight">
+                Zamansız <br> <span class="text-gold-gradient">Güzellik</span>
+            </h1>
+            <p class="text-gray-300 text-lg md:text-xl mb-10 font-light max-w-2xl mx-auto">
+                Antik sırları modern teknolojiyle birleştiriyoruz. Cildinizin hak ettiği lüks bakım Nefertiti Güzellik'te.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#services" class="btn-gold text-black px-8 py-4 font-bold uppercase tracking-wider text-sm transition-transform hover:scale-105">
+                    Hizmetleri Keşfet
+                </a>
+                <a href="https://www.instagram.com/nefertiti_guzellik" target="_blank" class="border border-white text-white px-8 py-4 font-bold uppercase tracking-wider text-sm hover:bg-white hover:text-black transition-all">
+                    Instagram'da Biz
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-white/50 hover:text-white transition">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-nefertiti-dark text-white relative overflow-hidden">
+        <!-- Decoration BG -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-nefertiti-gold rounded-full filter blur-[150px] opacity-10"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-purple-900 rounded-full filter blur-[120px] opacity-10"></div>
+
+        <div class="container mx-auto px-4 lg:px-12">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2 reveal">
+                    <div class="relative">
+                        <div class="absolute -top-4 -left-4 w-24 h-24 border-t-2 border-l-2 border-nefertiti-gold"></div>
+                        <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="About Nefertiti" class="relative z-10 w-full shadow-2xl grayscale hover:grayscale-0 transition-all duration-700">
+                        <div class="absolute -bottom-4 -right-4 w-24 h-24 border-b-2 border-r-2 border-nefertiti-gold"></div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 reveal">
+                    <h4 class="text-nefertiti-gold uppercase tracking-widest text-sm font-bold mb-2">Hakkımızda</h4>
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold mb-6">Mükemmelliğin <br>Adresi</h2>
+                    <p class="text-gray-400 leading-relaxed mb-6 text-lg">
+                        Nefertiti Güzellik Merkezi olarak, adını tarihin en güzel kraliçesinden alan salonumuzda, güzelliğin bir sanat olduğuna inanıyoruz. Uzman kadromuz ve FDA onaylı son teknoloji cihazlarımızla, size sadece bir işlem değil, kendinizi özel hissedeceğiniz bir deneyim sunuyoruz.
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center text-gray-300">
+                            <i class="fas fa-check text-nefertiti-gold mr-4"></i> Kişiye Özel Cilt Analizi
+                        </li>
+                        <li class="flex items-center text-gray-300">
+                            <i class="fas fa-check text-nefertiti-gold mr-4"></i> %100 Hijyenik Ortam
+                        </li>
+                        <li class="flex items-center text-gray-300">
+                            <i class="fas fa-check text-nefertiti-gold mr-4"></i> Profesyonel Uzman Kadro
+                        </li>
+                    </ul>
+                    <a href="#contact" class="text-nefertiti-gold border-b border-nefertiti-gold pb-1 hover:text-white hover:border-white transition-colors uppercase text-sm tracking-widest font-bold">
+                        Bize Ulaşın
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-nefertiti-cream relative">
+        <div class="container mx-auto px-4 lg:px-12">
+            <div class="text-center mb-16 reveal">
+                <span class="text-nefertiti-gold font-bold tracking-widest uppercase text-sm">Hizmetlerimiz</span>
+                <h2 class="text-4xl font-serif text-gray-900 mt-2 font-bold">Size Özel Bakımlar</h2>
+                <div class="w-16 h-1 bg-nefertiti-gold mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-white p-8 border border-gray-100 reveal group cursor-pointer">
+                    <div class="service-icon-wrapper w-16 h-16 border border-nefertiti-gold rounded-full flex items-center justify-center text-nefertiti-gold text-2xl mb-6 mx-auto group-hover:border-transparent">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-center text-gray-900 mb-4">Lazer Epilasyon</h3>
+                    <p class="text-gray-600 text-center leading-relaxed">
+                        Son teknoloji buz başlık lazer sistemimiz ile acısız, konforlu ve kalıcı pürüzsüzlüğün keyfini çıkarın.
+                    </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card bg-white p-8 border border-gray-100 reveal group cursor-pointer" style="transition-delay: 100ms;">
+                    <div class="service-icon-wrapper w-16 h-16 border border-nefertiti-gold rounded-full flex items-center justify-center text-nefertiti-gold text-2xl mb-6 mx-auto group-hover:border-transparent">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-center text-gray-900 mb-4">Cilt Bakımı</h3>
+                    <p class="text-gray-600 text-center leading-relaxed">
+                        Hydrafacial ve medikal cilt bakımı protokollerimizle cildinizdeki ışıltıyı ve gençliği geri kazanın.
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card bg-white p-8 border border-gray-100 reveal group cursor-pointer" style="transition-delay: 200ms;">
+                    <div class="service-icon-wrapper w-16 h-16 border border-nefertiti-gold rounded-full flex items-center justify-center text-nefertiti-gold text-2xl mb-6 mx-auto group-hover:border-transparent">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-center text-gray-900 mb-4">Kalıcı Makyaj</h3>
+                    <p class="text-gray-600 text-center leading-relaxed">
+                        Microblading, dudak renklendirme ve eyeliner uygulamaları ile her sabah bakımlı uyanın.
+                    </p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card bg-white p-8 border border-gray-100 reveal group cursor-pointer">
+                    <div class="service-icon-wrapper w-16 h-16 border border-nefertiti-gold rounded-full flex items-center justify-center text-nefertiti-gold text-2xl mb-6 mx-auto group-hover:border-transparent">
+                        <i class="fas fa-feather-alt"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-center text-gray-900 mb-4">Bölgesel İncelme</h3>
+                    <p class="text-gray-600 text-center leading-relaxed">
+                        G5 masajı, lenf drenaj ve pasif jimnastik ile hayalinizdeki vücut formuna kavuşun.
+                    </p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card bg-white p-8 border border-gray-100 reveal group cursor-pointer" style="transition-delay: 100ms;">
+                    <div class="service-icon-wrapper w-16 h-16 border border-nefertiti-gold rounded-full flex items-center justify-center text-nefertiti-gold text-2xl mb-6 mx-auto group-hover:border-transparent">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-center text-gray-900 mb-4">İpek Kirpik</h3>
+                    <p class="text-gray-600 text-center leading-relaxed">
+                        Bakışlarınıza derinlik katın. Klasik, volume ve mega volume seçenekleriyle doğal görünüm.
+                    </p>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card bg-white p-8 border border-gray-100 reveal group cursor-pointer" style="transition-delay: 200ms;">
+                    <div class="service-icon-wrapper w-16 h-16 border border-nefertiti-gold rounded-full flex items-center justify-center text-nefertiti-gold text-2xl mb-6 mx-auto group-hover:border-transparent">
+                        <i class="fas fa-hand-sparkles"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-center text-gray-900 mb-4">Protez Tırnak</h3>
+                    <p class="text-gray-600 text-center leading-relaxed">
+                        Jel tırnak, kalıcı oje ve nail art sanatıyla elleriniz her zaman kusursuz görünsün.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parallax Quote Section -->
+    <section class="py-32 bg-fixed bg-center bg-cover relative" style="background-image: url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+        <div class="absolute inset-0 bg-black/70"></div>
+        <div class="container mx-auto px-4 relative z-10 text-center reveal">
+            <i class="fas fa-quote-left text-4xl text-nefertiti-gold mb-6 opacity-80"></i>
+            <h3 class="text-3xl md:text-5xl font-serif text-white leading-tight font-bold mb-8">
+                "Güzellik, ruhun bedendeki yansımasıdır."
+            </h3>
+            <a href="#contact" class="btn-gold text-black px-8 py-3 rounded-full font-bold uppercase tracking-wider inline-block">
+                Randevunuzu Alın
+            </a>
+        </div>
+    </section>
+
+    <!-- Gallery / Instagram Section -->
+    <section id="gallery" class="py-24 bg-white">
+        <div class="container mx-auto px-4 lg:px-12">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
+                <div>
+                    <span class="text-nefertiti-gold font-bold tracking-widest uppercase text-sm">Portfolyo</span>
+                    <h2 class="text-4xl font-serif text-gray-900 mt-2 font-bold">Instagram Galerimiz</h2>
+                </div>
+                <a href="https://www.instagram.com/nefertiti_guzellik" target="_blank" class="mt-4 md:mt-0 flex items-center gap-2 text-gray-800 hover:text-nefertiti-gold transition font-bold">
+                    <i class="fab fa-instagram text-2xl"></i> @nefertiti_guzellik
+                </a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4">
+                <!-- Gallery Item 1 -->
+                <a href="https://www.instagram.com/nefertiti_guzellik" target="_blank" class="group relative block overflow-hidden aspect-square reveal">
+                    <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Gallery 1" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="gallery-overlay absolute inset-0 flex items-center justify-center">
+                        <i class="fab fa-instagram text-white text-3xl"></i>
+                    </div>
+                </a>
+                
+                <!-- Gallery Item 2 -->
+                <a href="https://www.instagram.com/nefertiti_guzellik" target="_blank" class="group relative block overflow-hidden aspect-square reveal" style="transition-delay: 100ms;">
+                    <img src="https://images.unsplash.com/photo-1596178065887-1198b6148b2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Gallery 2" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="gallery-overlay absolute inset-0 flex items-center justify-center">
+                        <i class="fab fa-instagram text-white text-3xl"></i>
+                    </div>
+                </a>
+
+                <!-- Gallery Item 3 -->
+                <a href="https://www.instagram.com/nefertiti_guzellik" target="_blank" class="group relative block overflow-hidden aspect-square reveal" style="transition-delay: 200ms;">
+                    <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Gallery 3" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="gallery-overlay absolute inset-0 flex items-center justify-center">
+                        <i class="fab fa-instagram text-white text-3xl"></i>
+                    </div>
+                </a>
+
+                <!-- Gallery Item 4 -->
+                <a href="https://www.instagram.com/nefertiti_guzellik" target="_blank" class="group relative block overflow-hidden aspect-square reveal" style="transition-delay: 300ms;">
+                    <img src="https://images.unsplash.com/photo-1487412947132-26c5c1b19462?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Gallery 4" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="gallery-overlay absolute inset-0 flex items-center justify-center">
+                        <i class="fab fa-instagram text-white text-3xl"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Footer Section -->
+    <footer id="contact" class="bg-nefertiti-dark text-white pt-24 pb-10 border-t border-gray-800">
+        <div class="container mx-auto px-4 lg:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+                
+                <!-- Brand Info -->
+                <div class="reveal">
+                    <h3 class="text-3xl font-serif font-bold mb-6 tracking-wide">
+                        NEFERTİTİ
+                    </h3>
+                    <p class="text-gray-400 leading-relaxed mb-6">
+                        Güzelliğinizi uzman ellere bırakın. Her detayında kaliteyi hissedeceğiniz salonumuzda sizi ağırlamaktan mutluluk duyarız.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="https://www.instagram.com/nefertiti_guzellik" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-nefertiti-gold hover:text-black transition-colors duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-nefertiti-gold hover:text-black transition-colors duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-nefertiti-gold hover:text-black transition-colors duration-300">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Working Hours -->
+                <div class="reveal" style="transition-delay: 100ms;">
+                    <h4 class="text-xl font-bold mb-6 text-nefertiti-gold font-serif">Çalışma Saatleri</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex justify-between border-b border-gray-800 pb-2">
+                            <span>Pazartesi - Cuma:</span>
+                            <span>09:00 - 19:30</span>
+                        </li>
+                        <li class="flex justify-between border-b border-gray-800 pb-2">
+                            <span>Cumartesi:</span>
+                            <span>09:00 - 19:30</span>
+                        </li>
+                        <li class="flex justify-between pb-2">
+                            <span>Pazar:</span>
+                            <span class="text-nefertiti-gold">Kapalı</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="reveal" style="transition-delay: 200ms;">
+                    <h4 class="text-xl font-bold mb-6 text-nefertiti-gold font-serif">İletişim</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-4 text-gray-400 hover:text-nefertiti-gold transition cursor-pointer group">
+                            <i class="fas fa-map-marker-alt mt-1 group-hover:animate-bounce"></i>
+                            <span>Merkez Mahallesi, Güzellik Caddesi<br>No:1 Daire:5, İstanbul</span>
+                        </li>
+                        <li class="flex items-center gap-4 text-gray-400 hover:text-nefertiti-gold transition cursor-pointer">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+90 555 123 45 67</span>
+                        </li>
+                        <li class="flex items-center gap-4 text-gray-400 hover:text-nefertiti-gold transition cursor-pointer">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@nefertitiguzellik.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Map Placeholder -->
+            <div class="w-full h-64 bg-gray-800 rounded-lg mb-10 overflow-hidden reveal opacity-50 hover:opacity-100 transition duration-500">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3008.9633698339308!2d28.974268676686016!3d41.04797687134261!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab7650656bd63%3A0x8ca058b28c20b6c3!2sNi%C5%9Fanta%C5%9F%C4%B1%2C%20%C5%9Ei%C5%9Fli%2F%C4%B0stanbul!5e0!3m2!1str!2str!4v1709400000000!5m2!1str!2str" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; 2025 Nefertiti Güzellik Merkezi. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Scripts -->
+    <script>
+        // --- Loader Logic ---
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 500);
+            }, 1500); // 1.5 saniye bekle
+        });
+
+        // --- Navbar Scroll Effect ---
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-nefertiti-dark', 'shadow-md', 'py-4');
+                navbar.classList.remove('bg-transparent', 'py-6');
+            } else {
+                navbar.classList.add('bg-transparent', 'py-6');
+                navbar.classList.remove('bg-nefertiti-dark', 'shadow-md', 'py-4');
+            }
+        });
+
+        // --- Mobile Menu Toggle ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            const isClosed = mobileMenu.classList.contains('translate-x-full');
+            if (isClosed) {
+                mobileMenu.classList.remove('translate-x-full');
+            } else {
+                mobileMenu.classList.add('translate-x-full');
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+        closeMenuBtn.addEventListener('click', toggleMenu);
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+
+        // --- Scroll Reveal Animation ---
+        const reveals = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 150;
+
+            reveals.forEach((reveal) => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        // Trigger once on load
+        revealOnScroll();
+
+    </script>
+</body>
+</html>
+
