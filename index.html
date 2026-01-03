@@ -2,34 +2,37 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nefertiti Güzellik Merkezi | Zamansız Güzellik</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SahneNette | Sanatçı Pazar Yeri</title>
     
-    <!-- Google Fonts: Lüks bir görünüm için Cinzel ve Lato fontları -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Font Awesome Icons -->
+    <!-- Font Awesome (Icons) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Tailwind CSS (Hızlı stil ve layout için) -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Özel Yapılandırma -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: {
-                        'nefertiti-gold': '#d4af37',
-                        'nefertiti-dark': '#0f0f0f',
-                        'nefertiti-cream': '#f9f9f5',
-                        'nefertiti-accent': '#aa8c2c'
-                    },
                     fontFamily: {
-                        serif: ['Cinzel', 'serif'],
-                        sans: ['Lato', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb', // Primary Blue
+                            700: '#1d4ed8',
+                        },
+                        accent: {
+                            500: '#ec4899', // Pink/Rose for actions
+                            600: '#db2777',
+                        }
                     }
                 }
             }
@@ -37,580 +40,621 @@
     </script>
 
     <style>
-        /* --- CUSTOM CSS & ANIMATIONS --- */
+        /* Custom Styles & Reset */
         body {
+            -webkit-tap-highlight-color: transparent;
             scroll-behavior: smooth;
         }
-
-        /* Altın Gradient Metin Efekti */
-        .text-gold-gradient {
-            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            background-size: 200% auto;
-            animation: shine 4s linear infinite;
-        }
-
-        @keyframes shine {
-            to {
-                background-position: 200% center;
-            }
-        }
-
-        /* Altın Buton Efekti */
-        .btn-gold {
-            background: linear-gradient(45deg, #d4af37, #f1c40f);
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
         
-        .btn-gold::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-            transition: 0.5s;
+        /* Hide Scrollbar for horizontal scrolling areas */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
         }
-        
-        .btn-gold:hover::before {
-            left: 100%;
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
 
-        /* Scrollbar Özelleştirme */
-        ::-webkit-scrollbar {
-            width: 8px;
+        /* Animations */
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
         }
-        ::-webkit-scrollbar-track {
-            background: #1a1a1a;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #d4af37;
-            border-radius: 4px;
+        .animate-slide-up {
+            animation: slideUp 0.3s ease-out forwards;
         }
 
-        /* Hero Image Zoom Efekti */
-        .hero-bg {
-            transition: transform 10s ease;
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
-        .hero-section:hover .hero-bg {
-            transform: scale(1.05);
-        }
-
-        /* Hizmet Kartları */
-        .service-card {
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-        }
-        .service-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.15);
-        }
-        .service-icon-wrapper {
-            transition: all 0.4s ease;
-        }
-        .service-card:hover .service-icon-wrapper {
-            transform: rotateY(180deg);
-            background-color: #d4af37;
-            color: #000;
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
         }
 
-        /* Galeri Hover */
-        .gallery-overlay {
-            background: rgba(0, 0, 0, 0.7);
-            transform: translateY(100%);
-            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .group:hover .gallery-overlay {
-            transform: translateY(0);
-        }
-
-        /* Loader */
-        #loader {
-            position: fixed;
-            inset: 0;
-            background-color: #0f0f0f;
-            z-index: 9999;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: opacity 0.5s ease;
-        }
-        .loader-content {
-            text-align: center;
-        }
-        .loader-line {
-            width: 0;
-            height: 2px;
-            background: #d4af37;
-            margin: 10px auto;
-            animation: lineExpand 1.5s ease-in-out forwards;
-        }
-        @keyframes lineExpand {
-            0% { width: 0; }
-            100% { width: 150px; }
-        }
-
-        /* Fade In Animation Class */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 1s ease;
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* WhatsApp Float */
-        .whatsapp-float {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            z-index: 100;
-            background-color: #25d366;
-            color: white;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 30px;
-            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
-            transition: all 0.3s ease;
-            animation: pulse 2s infinite;
-        }
-        .whatsapp-float:hover {
-            transform: scale(1.1);
-        }
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
-            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        /* Tab Active State */
+        .tab-btn.active {
+            color: #2563eb;
+            border-bottom-color: #2563eb;
         }
     </style>
 </head>
-<body class="bg-nefertiti-cream font-sans text-gray-800 overflow-x-hidden">
+<body class="bg-gray-50 text-gray-800 font-sans antialiased pb-20 md:pb-0">
 
-    <!-- Loader -->
-    <div id="loader">
-        <div class="loader-content">
-            <h1 class="text-4xl md:text-6xl text-nefertiti-gold font-serif tracking-widest">NEFERTİTİ</h1>
-            <div class="loader-line"></div>
-            <p class="text-white text-sm tracking-[0.5em] uppercase">Güzellik Merkezi</p>
-        </div>
-    </div>
-
-    <!-- WhatsApp Button -->
-    <a href="https://wa.me/905551234567" target="_blank" class="whatsapp-float">
-        <i class="fab fa-whatsapp"></i>
-    </a>
-
-    <!-- Navbar -->
-    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 px-4 lg:px-12 bg-transparent">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
+    <!-- ================= NAVIGATION ================= -->
+    <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-gray-100 h-16 transition-all">
+        <div class="max-w-7xl mx-auto px-4 h-full flex items-center justify-between">
             <!-- Logo -->
-            <a href="#" class="group">
-                <div class="text-2xl md:text-3xl font-serif font-bold text-white group-hover:text-nefertiti-gold transition-colors duration-300">
-                    NEFERTİTİ
-                </div>
-            </a>
-
-            <!-- Desktop Menu -->
-            <div class="hidden md:flex items-center space-x-8">
-                <a href="#home" class="text-white hover:text-nefertiti-gold text-sm uppercase tracking-wider font-medium transition">Ana Sayfa</a>
-                <a href="#services" class="text-white hover:text-nefertiti-gold text-sm uppercase tracking-wider font-medium transition">Hizmetler</a>
-                <a href="#gallery" class="text-white hover:text-nefertiti-gold text-sm uppercase tracking-wider font-medium transition">Galeri</a>
-                <a href="#contact" class="text-white hover:text-nefertiti-gold text-sm uppercase tracking-wider font-medium transition">İletişim</a>
-                <a href="#contact" class="btn-gold text-black px-6 py-2 rounded-none font-bold uppercase tracking-wide text-sm hover:shadow-lg hover:shadow-yellow-500/20 transition-all">
-                    Randevu Al
-                </a>
+            <div class="flex items-center gap-2 cursor-pointer" onclick="router('home')">
+                <div class="w-8 h-8 bg-brand-600 rounded-lg flex items-center justify-center text-white font-bold text-lg">S</div>
+                <span class="text-xl font-bold tracking-tight text-gray-900">Sahne<span class="text-brand-600">Nette</span></span>
             </div>
 
-            <!-- Mobile Menu Button -->
-            <button id="mobile-menu-btn" class="md:hidden text-white text-2xl focus:outline-none">
-                <i class="fas fa-bars"></i>
-            </button>
-        </div>
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#" onclick="router('search')" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition">Sanatçılar</a>
+                <a href="#" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition">Nasıl Çalışır?</a>
+                <div class="h-6 w-px bg-gray-200"></div>
+                <button onclick="toggleModal('login-modal')" class="text-sm font-medium text-gray-600 hover:text-gray-900">Giriş Yap</button>
+                <button onclick="toggleModal('login-modal')" class="bg-brand-600 hover:bg-brand-700 text-white px-5 py-2 rounded-full text-sm font-medium transition shadow-lg shadow-brand-500/30">Kayıt Ol</button>
+            </div>
 
-        <!-- Mobile Menu Overlay -->
-        <div id="mobile-menu" class="fixed inset-0 bg-black bg-opacity-95 z-40 transform translate-x-full transition-transform duration-300 flex flex-col items-center justify-center space-y-8 md:hidden">
-            <button id="close-menu-btn" class="absolute top-6 right-6 text-white text-3xl">
-                <i class="fas fa-times"></i>
+            <!-- Mobile Menu Btn -->
+            <button class="md:hidden text-gray-600 text-xl p-2" onclick="toggleMobileMenu()">
+                <i class="fa-solid fa-bars"></i>
             </button>
-            <a href="#home" class="mobile-link text-2xl text-white font-serif hover:text-nefertiti-gold">Ana Sayfa</a>
-            <a href="#services" class="mobile-link text-2xl text-white font-serif hover:text-nefertiti-gold">Hizmetler</a>
-            <a href="#gallery" class="mobile-link text-2xl text-white font-serif hover:text-nefertiti-gold">Galeri</a>
-            <a href="#contact" class="mobile-link text-2xl text-white font-serif hover:text-nefertiti-gold">İletişim</a>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <header id="home" class="hero-section relative h-screen overflow-hidden flex items-center justify-center text-center">
-        <!-- Background Image with Zoom Effect -->
-        <div class="hero-bg absolute inset-0 bg-cover bg-center bg-no-repeat" 
-             style="background-image: url('https://images.unsplash.com/photo-1560750588-73207b1ef5b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
-        </div>
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 bg-white hidden flex-col pt-20 px-6 animate-fade-in">
+        <button onclick="toggleMobileMenu()" class="absolute top-4 right-4 text-2xl text-gray-500"><i class="fa-solid fa-times"></i></button>
+        <a href="#" onclick="router('search'); toggleMobileMenu()" class="text-xl font-semibold py-4 border-b border-gray-100">Sanatçılar</a>
+        <a href="#" class="text-xl font-semibold py-4 border-b border-gray-100">Nasıl Çalışır?</a>
+        <a href="#" onclick="toggleModal('login-modal'); toggleMobileMenu()" class="text-xl font-semibold py-4 border-b border-gray-100 text-brand-600">Giriş / Kayıt</a>
+    </div>
+
+    <!-- ================= VIEWS CONTAINER ================= -->
+    <main id="app-container">
         
-        <!-- Dark Overlay -->
-        <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-black/80"></div>
-
-        <!-- Content -->
-        <div class="relative z-10 px-4 max-w-4xl mx-auto reveal active">
-            <div class="mb-4 inline-block border-t border-b border-nefertiti-gold py-2 px-6">
-                <span class="text-nefertiti-gold uppercase tracking-[0.3em] text-sm md:text-base font-bold">Premium Güzellik Deneyimi</span>
-            </div>
-            <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif font-bold text-white mb-6 leading-tight">
-                Zamansız <br> <span class="text-gold-gradient">Güzellik</span>
-            </h1>
-            <p class="text-gray-300 text-lg md:text-xl mb-10 font-light max-w-2xl mx-auto">
-                Antik sırları modern teknolojiyle birleştiriyoruz. Cildinizin hak ettiği lüks bakım Nefertiti Güzellik'te.
-            </p>
-            <div class="flex flex-col md:flex-row gap-4 justify-center">
-                <a href="#services" class="btn-gold text-black px-8 py-4 font-bold uppercase tracking-wider text-sm transition-transform hover:scale-105">
-                    Hizmetleri Keşfet
-                </a>
-                <a href="https://www.instagram.com/nefertiti_guzellik" target="_blank" class="border border-white text-white px-8 py-4 font-bold uppercase tracking-wider text-sm hover:bg-white hover:text-black transition-all">
-                    Instagram'da Biz
-                </a>
-            </div>
-        </div>
-
-        <!-- Scroll Indicator -->
-        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
-            <a href="#about" class="text-white/50 hover:text-white transition">
-                <i class="fas fa-chevron-down text-2xl"></i>
-            </a>
-        </div>
-    </header>
-
-    <!-- About Section -->
-    <section id="about" class="py-24 bg-nefertiti-dark text-white relative overflow-hidden">
-        <!-- Decoration BG -->
-        <div class="absolute top-0 right-0 w-96 h-96 bg-nefertiti-gold rounded-full filter blur-[150px] opacity-10"></div>
-        <div class="absolute bottom-0 left-0 w-64 h-64 bg-purple-900 rounded-full filter blur-[120px] opacity-10"></div>
-
-        <div class="container mx-auto px-4 lg:px-12">
-            <div class="flex flex-col lg:flex-row items-center gap-16">
-                <div class="lg:w-1/2 reveal">
-                    <div class="relative">
-                        <div class="absolute -top-4 -left-4 w-24 h-24 border-t-2 border-l-2 border-nefertiti-gold"></div>
-                        <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="About Nefertiti" class="relative z-10 w-full shadow-2xl grayscale hover:grayscale-0 transition-all duration-700">
-                        <div class="absolute -bottom-4 -right-4 w-24 h-24 border-b-2 border-r-2 border-nefertiti-gold"></div>
+        <!-- VIEW 1: LANDING PAGE -->
+        <section id="view-home" class="view-section block">
+            <!-- Hero -->
+            <div class="relative bg-gray-900 text-white py-16 md:py-24 px-4 overflow-hidden rounded-b-[2rem] md:rounded-b-[3rem] shadow-xl">
+                <div class="absolute inset-0 opacity-40 bg-[url('https://images.unsplash.com/photo-1493225255756-d9584f8606e9?auto=format&fit=crop&q=80')] bg-cover bg-center"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/80 to-brand-900/40"></div>
+                
+                <div class="relative z-10 max-w-4xl mx-auto text-center">
+                    <span class="inline-block py-1 px-3 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-semibold mb-6 tracking-wide text-brand-100">TÜRKİYE'NİN SANATÇI PAZAR YERİ</span>
+                    <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">Etkinliğin İçin <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-accent-500">Mükemmel Sesi Bul</span></h1>
+                    <p class="text-lg text-gray-300 mb-8 max-w-2xl mx-auto">Düğün, parti veya kurumsal etkinlik. Binlerce doğrulanmış sanatçı arasından tarzına ve bütçene uygun olanı seç.</p>
+                    
+                    <!-- Search Box -->
+                    <div class="bg-white p-2 rounded-2xl shadow-2xl max-w-3xl mx-auto flex flex-col md:flex-row gap-2">
+                        <div class="flex-1 flex items-center px-4 bg-gray-50 rounded-xl h-12 md:h-14 border border-transparent focus-within:border-brand-500 focus-within:bg-white transition">
+                            <i class="fa-solid fa-music text-gray-400 mr-3"></i>
+                            <input type="text" placeholder="Sanatçı, Tür veya Grup ara..." class="bg-transparent w-full outline-none text-gray-800 placeholder-gray-500 text-sm">
+                        </div>
+                        <button onclick="router('search')" class="bg-accent-600 hover:bg-accent-700 text-white font-bold h-12 md:h-14 px-8 rounded-xl transition shadow-lg w-full md:w-auto">
+                            Ara
+                        </button>
                     </div>
-                </div>
-                <div class="lg:w-1/2 reveal">
-                    <h4 class="text-nefertiti-gold uppercase tracking-widest text-sm font-bold mb-2">Hakkımızda</h4>
-                    <h2 class="text-4xl md:text-5xl font-serif font-bold mb-6">Mükemmelliğin <br>Adresi</h2>
-                    <p class="text-gray-400 leading-relaxed mb-6 text-lg">
-                        Nefertiti Güzellik Merkezi olarak, adını tarihin en güzel kraliçesinden alan salonumuzda, güzelliğin bir sanat olduğuna inanıyoruz. Uzman kadromuz ve FDA onaylı son teknoloji cihazlarımızla, size sadece bir işlem değil, kendinizi özel hissedeceğiniz bir deneyim sunuyoruz.
-                    </p>
-                    <ul class="space-y-4 mb-8">
-                        <li class="flex items-center text-gray-300">
-                            <i class="fas fa-check text-nefertiti-gold mr-4"></i> Kişiye Özel Cilt Analizi
-                        </li>
-                        <li class="flex items-center text-gray-300">
-                            <i class="fas fa-check text-nefertiti-gold mr-4"></i> %100 Hijyenik Ortam
-                        </li>
-                        <li class="flex items-center text-gray-300">
-                            <i class="fas fa-check text-nefertiti-gold mr-4"></i> Profesyonel Uzman Kadro
-                        </li>
-                    </ul>
-                    <a href="#contact" class="text-nefertiti-gold border-b border-nefertiti-gold pb-1 hover:text-white hover:border-white transition-colors uppercase text-sm tracking-widest font-bold">
-                        Bize Ulaşın
-                    </a>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Services Section -->
-    <section id="services" class="py-24 bg-nefertiti-cream relative">
-        <div class="container mx-auto px-4 lg:px-12">
-            <div class="text-center mb-16 reveal">
-                <span class="text-nefertiti-gold font-bold tracking-widest uppercase text-sm">Hizmetlerimiz</span>
-                <h2 class="text-4xl font-serif text-gray-900 mt-2 font-bold">Size Özel Bakımlar</h2>
-                <div class="w-16 h-1 bg-nefertiti-gold mx-auto mt-4"></div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Service 1 -->
-                <div class="service-card bg-white p-8 border border-gray-100 reveal group cursor-pointer">
-                    <div class="service-icon-wrapper w-16 h-16 border border-nefertiti-gold rounded-full flex items-center justify-center text-nefertiti-gold text-2xl mb-6 mx-auto group-hover:border-transparent">
-                        <i class="fas fa-gem"></i>
-                    </div>
-                    <h3 class="text-2xl font-serif font-bold text-center text-gray-900 mb-4">Lazer Epilasyon</h3>
-                    <p class="text-gray-600 text-center leading-relaxed">
-                        Son teknoloji buz başlık lazer sistemimiz ile acısız, konforlu ve kalıcı pürüzsüzlüğün keyfini çıkarın.
-                    </p>
+            <!-- Categories -->
+            <div class="max-w-7xl mx-auto px-4 py-12">
+                <div class="flex justify-between items-end mb-6">
+                    <h2 class="text-xl md:text-2xl font-bold text-gray-900">Popüler Kategoriler</h2>
+                    <a href="#" onclick="router('search')" class="text-brand-600 text-sm font-semibold">Tümünü Gör</a>
                 </div>
-
-                <!-- Service 2 -->
-                <div class="service-card bg-white p-8 border border-gray-100 reveal group cursor-pointer" style="transition-delay: 100ms;">
-                    <div class="service-icon-wrapper w-16 h-16 border border-nefertiti-gold rounded-full flex items-center justify-center text-nefertiti-gold text-2xl mb-6 mx-auto group-hover:border-transparent">
-                        <i class="fas fa-spa"></i>
-                    </div>
-                    <h3 class="text-2xl font-serif font-bold text-center text-gray-900 mb-4">Cilt Bakımı</h3>
-                    <p class="text-gray-600 text-center leading-relaxed">
-                        Hydrafacial ve medikal cilt bakımı protokollerimizle cildinizdeki ışıltıyı ve gençliği geri kazanın.
-                    </p>
-                </div>
-
-                <!-- Service 3 -->
-                <div class="service-card bg-white p-8 border border-gray-100 reveal group cursor-pointer" style="transition-delay: 200ms;">
-                    <div class="service-icon-wrapper w-16 h-16 border border-nefertiti-gold rounded-full flex items-center justify-center text-nefertiti-gold text-2xl mb-6 mx-auto group-hover:border-transparent">
-                        <i class="fas fa-magic"></i>
-                    </div>
-                    <h3 class="text-2xl font-serif font-bold text-center text-gray-900 mb-4">Kalıcı Makyaj</h3>
-                    <p class="text-gray-600 text-center leading-relaxed">
-                        Microblading, dudak renklendirme ve eyeliner uygulamaları ile her sabah bakımlı uyanın.
-                    </p>
-                </div>
-
-                <!-- Service 4 -->
-                <div class="service-card bg-white p-8 border border-gray-100 reveal group cursor-pointer">
-                    <div class="service-icon-wrapper w-16 h-16 border border-nefertiti-gold rounded-full flex items-center justify-center text-nefertiti-gold text-2xl mb-6 mx-auto group-hover:border-transparent">
-                        <i class="fas fa-feather-alt"></i>
-                    </div>
-                    <h3 class="text-2xl font-serif font-bold text-center text-gray-900 mb-4">Bölgesel İncelme</h3>
-                    <p class="text-gray-600 text-center leading-relaxed">
-                        G5 masajı, lenf drenaj ve pasif jimnastik ile hayalinizdeki vücut formuna kavuşun.
-                    </p>
-                </div>
-
-                <!-- Service 5 -->
-                <div class="service-card bg-white p-8 border border-gray-100 reveal group cursor-pointer" style="transition-delay: 100ms;">
-                    <div class="service-icon-wrapper w-16 h-16 border border-nefertiti-gold rounded-full flex items-center justify-center text-nefertiti-gold text-2xl mb-6 mx-auto group-hover:border-transparent">
-                        <i class="fas fa-eye"></i>
-                    </div>
-                    <h3 class="text-2xl font-serif font-bold text-center text-gray-900 mb-4">İpek Kirpik</h3>
-                    <p class="text-gray-600 text-center leading-relaxed">
-                        Bakışlarınıza derinlik katın. Klasik, volume ve mega volume seçenekleriyle doğal görünüm.
-                    </p>
-                </div>
-
-                <!-- Service 6 -->
-                <div class="service-card bg-white p-8 border border-gray-100 reveal group cursor-pointer" style="transition-delay: 200ms;">
-                    <div class="service-icon-wrapper w-16 h-16 border border-nefertiti-gold rounded-full flex items-center justify-center text-nefertiti-gold text-2xl mb-6 mx-auto group-hover:border-transparent">
-                        <i class="fas fa-hand-sparkles"></i>
-                    </div>
-                    <h3 class="text-2xl font-serif font-bold text-center text-gray-900 mb-4">Protez Tırnak</h3>
-                    <p class="text-gray-600 text-center leading-relaxed">
-                        Jel tırnak, kalıcı oje ve nail art sanatıyla elleriniz her zaman kusursuz görünsün.
-                    </p>
+                <div class="flex gap-4 overflow-x-auto hide-scrollbar pb-4" id="category-list">
+                    <!-- Categories injected by JS -->
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Parallax Quote Section -->
-    <section class="py-32 bg-fixed bg-center bg-cover relative" style="background-image: url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
-        <div class="absolute inset-0 bg-black/70"></div>
-        <div class="container mx-auto px-4 relative z-10 text-center reveal">
-            <i class="fas fa-quote-left text-4xl text-nefertiti-gold mb-6 opacity-80"></i>
-            <h3 class="text-3xl md:text-5xl font-serif text-white leading-tight font-bold mb-8">
-                "Güzellik, ruhun bedendeki yansımasıdır."
-            </h3>
-            <a href="#contact" class="btn-gold text-black px-8 py-3 rounded-full font-bold uppercase tracking-wider inline-block">
-                Randevunuzu Alın
-            </a>
-        </div>
-    </section>
+            <!-- Featured Artists -->
+            <div class="max-w-7xl mx-auto px-4 pb-20">
+                <h2 class="text-xl md:text-2xl font-bold text-gray-900 mb-6">Öne Çıkan Sanatçılar</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="featured-artists">
+                    <!-- Artists injected by JS -->
+                </div>
+            </div>
+        </section>
 
-    <!-- Gallery / Instagram Section -->
-    <section id="gallery" class="py-24 bg-white">
-        <div class="container mx-auto px-4 lg:px-12">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
+        <!-- VIEW 2: SEARCH / LISTING PAGE -->
+        <section id="view-search" class="view-section hidden pt-6 min-h-screen">
+            <div class="max-w-7xl mx-auto px-4">
+                <!-- Mobile Filter Trigger & Sort -->
+                <div class="flex justify-between items-center mb-6 sticky top-16 bg-gray-50 z-30 py-2">
+                    <h2 class="text-xl font-bold">Sonuçlar (14)</h2>
+                    <div class="flex gap-2">
+                        <button onclick="toggleModal('filter-modal')" class="md:hidden flex items-center gap-2 bg-white border border-gray-200 px-4 py-2 rounded-lg text-sm font-medium shadow-sm">
+                            <i class="fa-solid fa-sliders"></i> Filtrele
+                        </button>
+                        <select class="bg-white border border-gray-200 rounded-lg text-sm px-3 py-2 outline-none shadow-sm">
+                            <option>Önerilen</option>
+                            <option>Fiyat Artan</option>
+                            <option>Puan Azalan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex gap-8">
+                    <!-- Desktop Sidebar Filter -->
+                    <aside class="hidden md:block w-64 flex-shrink-0">
+                        <div class="bg-white p-5 rounded-xl border border-gray-200 sticky top-24">
+                            <h3 class="font-bold mb-4 text-lg">Filtreler</h3>
+                            
+                            <div class="mb-5">
+                                <label class="text-sm font-semibold text-gray-700 block mb-2">Şehir</label>
+                                <select class="w-full p-2 bg-gray-50 border border-gray-200 rounded-lg text-sm"><option>İstanbul</option><option>Ankara</option></select>
+                            </div>
+
+                            <div class="mb-5">
+                                <label class="text-sm font-semibold text-gray-700 block mb-2">Fiyat Aralığı</label>
+                                <div class="flex items-center gap-2">
+                                    <input type="number" placeholder="Min" class="w-full p-2 text-sm border border-gray-200 rounded-lg">
+                                    <span class="text-gray-400">-</span>
+                                    <input type="number" placeholder="Max" class="w-full p-2 text-sm border border-gray-200 rounded-lg">
+                                </div>
+                            </div>
+
+                            <div class="mb-5">
+                                <label class="text-sm font-semibold text-gray-700 block mb-2">Kategoriler</label>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-2 text-sm text-gray-600"><input type="checkbox" class="rounded text-brand-600"> Pop</label>
+                                    <label class="flex items-center gap-2 text-sm text-gray-600"><input type="checkbox" class="rounded text-brand-600"> Caz</label>
+                                    <label class="flex items-center gap-2 text-sm text-gray-600"><input type="checkbox" class="rounded text-brand-600"> Rock</label>
+                                </div>
+                            </div>
+
+                            <button class="w-full bg-brand-600 text-white py-2 rounded-lg text-sm font-semibold">Uygula</button>
+                        </div>
+                    </aside>
+
+                    <!-- Results Grid -->
+                    <div class="flex-1 pb-12">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="search-results-grid">
+                            <!-- JS Injected -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: ARTIST PROFILE -->
+        <section id="view-profile" class="view-section hidden bg-white min-h-screen pb-24 md:pb-0">
+            <!-- Hero Image -->
+            <div class="relative w-full h-64 md:h-96 bg-gray-200 group">
+                <img id="p-image" src="" class="w-full h-full object-cover transition duration-700" alt="Artist">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                
+                <button onclick="router('search')" class="absolute top-4 left-4 bg-white/20 backdrop-blur text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/40 transition">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+
+                <div class="absolute bottom-0 left-0 w-full p-4 md:p-8 text-white">
+                    <div class="container mx-auto max-w-6xl">
+                        <span id="p-category" class="bg-accent-600 text-xs font-bold px-2 py-1 rounded mb-2 inline-block">Pop</span>
+                        <h1 id="p-name" class="text-3xl md:text-5xl font-bold mb-2">Artist Name</h1>
+                        <div class="flex flex-wrap items-center gap-4 text-sm md:text-base opacity-90">
+                            <span><i class="fa-solid fa-location-dot mr-1 text-brand-300"></i> <span id="p-location">İstanbul</span></span>
+                            <span><i class="fa-solid fa-star mr-1 text-yellow-400"></i> <span id="p-rating">4.9</span> (120 Yorum)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Container -->
+            <div class="max-w-6xl mx-auto px-4 py-6 grid md:grid-cols-3 gap-8">
+                
+                <!-- Left Column: Tabs & Info -->
+                <div class="md:col-span-2">
+                    <!-- Tabs Header -->
+                    <div class="flex border-b border-gray-200 mb-6 overflow-x-auto hide-scrollbar sticky top-16 bg-white z-20 pt-2">
+                        <button onclick="switchTab('about')" class="tab-btn active px-6 py-3 text-sm font-semibold border-b-2 border-transparent text-gray-500 whitespace-nowrap transition">Hakkında</button>
+                        <button onclick="switchTab('packages')" class="tab-btn px-6 py-3 text-sm font-semibold border-b-2 border-transparent text-gray-500 whitespace-nowrap transition">Paketler</button>
+                        <button onclick="switchTab('tech')" class="tab-btn px-6 py-3 text-sm font-semibold border-b-2 border-transparent text-gray-500 whitespace-nowrap transition">Teknik</button>
+                        <button onclick="switchTab('reviews')" class="tab-btn px-6 py-3 text-sm font-semibold border-b-2 border-transparent text-gray-500 whitespace-nowrap transition">Yorumlar</button>
+                    </div>
+
+                    <!-- Tab Content -->
+                    <div id="tab-content" class="min-h-[300px]">
+                        <!-- Content Injected via JS -->
+                        <div id="tab-about" class="animate-fade-in block">
+                            <p id="p-desc" class="text-gray-600 leading-relaxed mb-6 text-lg">Açıklama...</p>
+                            
+                            <h3 class="font-bold text-gray-900 mb-3">Öne Çıkan Özellikler</h3>
+                            <div id="p-tags" class="flex flex-wrap gap-2 mb-8"></div>
+
+                            <h3 class="font-bold text-gray-900 mb-3">Galeri</h3>
+                            <div class="grid grid-cols-2 gap-3 rounded-xl overflow-hidden">
+                                <div class="aspect-video bg-gray-100 rounded-lg flex items-center justify-center text-gray-400"><i class="fa-solid fa-play text-2xl"></i></div>
+                                <div class="aspect-video bg-gray-100 rounded-lg flex items-center justify-center text-gray-400"><i class="fa-solid fa-image text-2xl"></i></div>
+                            </div>
+                        </div>
+                        
+                        <div id="tab-packages" class="hidden animate-fade-in">
+                            <!-- Packages list injected here -->
+                        </div>
+                        
+                        <div id="tab-tech" class="hidden animate-fade-in bg-gray-50 p-6 rounded-xl border border-gray-200">
+                             <h4 class="font-bold mb-2 flex items-center gap-2"><i class="fa-solid fa-plug"></i> Stage Rider</h4>
+                             <p id="p-tech" class="text-sm text-gray-700"></p>
+                             <div class="mt-4 p-3 bg-yellow-50 text-yellow-800 text-sm rounded border border-yellow-100">
+                                <i class="fa-solid fa-circle-info mr-1"></i> Ses sistemi kiralaması için sanatçı ile iletişime geçiniz.
+                             </div>
+                        </div>
+
+                        <div id="tab-reviews" class="hidden animate-fade-in">
+                            <div class="flex items-center gap-4 bg-gray-50 p-6 rounded-xl mb-6">
+                                <div class="text-4xl font-bold text-gray-900" id="p-rating-big">4.9</div>
+                                <div>
+                                    <div class="text-yellow-400 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                    <div class="text-sm text-gray-500">Genel kullanıcı puanı</div>
+                                </div>
+                            </div>
+                            <!-- Reviews List -->
+                            <div class="space-y-6">
+                                <div class="border-b border-gray-100 pb-4">
+                                    <div class="flex justify-between mb-2">
+                                        <span class="font-bold text-sm">Ayşe K.</span>
+                                        <span class="text-xs text-gray-400">2 hafta önce</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Harika bir performans, herkes çok eğlendi!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Booking Box (Desktop Sticky) -->
+                <div class="md:col-span-1 hidden md:block">
+                    <div class="sticky top-24 border border-gray-200 rounded-2xl p-6 shadow-xl shadow-gray-100/50 bg-white">
+                        <div class="flex justify-between items-end mb-6">
+                            <span class="text-gray-500 text-sm">Başlangıç Fiyatı</span>
+                            <span id="p-price-desktop" class="text-2xl font-bold text-brand-600">₺15.000</span>
+                        </div>
+                        <div class="space-y-3 mb-6">
+                            <button onclick="toggleModal('booking-modal')" class="w-full bg-accent-600 hover:bg-accent-700 text-white font-bold py-3.5 rounded-xl transition shadow-lg shadow-accent-500/20">
+                                Teklif İste / Rezervasyon
+                            </button>
+                            <button class="w-full bg-white border border-gray-200 hover:bg-gray-50 text-gray-700 font-semibold py-3.5 rounded-xl transition">
+                                <i class="fa-regular fa-envelope mr-2"></i> Mesaj Gönder
+                            </button>
+                        </div>
+                        <p class="text-xs text-center text-gray-400">Ödeme bu aşamada alınmaz. Teklif onayından sonra işlem yapılır.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Sticky Bottom Bar -->
+            <div class="md:hidden fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 p-4 shadow-[0_-5px_15px_rgba(0,0,0,0.05)] z-30 flex items-center justify-between safe-area-pb">
                 <div>
-                    <span class="text-nefertiti-gold font-bold tracking-widest uppercase text-sm">Portfolyo</span>
-                    <h2 class="text-4xl font-serif text-gray-900 mt-2 font-bold">Instagram Galerimiz</h2>
+                    <div class="text-xs text-gray-500">Ortalama Fiyat</div>
+                    <div id="p-price-mobile" class="text-lg font-bold text-brand-600">₺15.000</div>
                 </div>
-                <a href="https://www.instagram.com/nefertiti_guzellik" target="_blank" class="mt-4 md:mt-0 flex items-center gap-2 text-gray-800 hover:text-nefertiti-gold transition font-bold">
-                    <i class="fab fa-instagram text-2xl"></i> @nefertiti_guzellik
-                </a>
+                <button onclick="toggleModal('booking-modal')" class="bg-accent-600 text-white font-bold py-3 px-8 rounded-xl shadow-lg shadow-accent-500/20">
+                    Teklif Al
+                </button>
             </div>
+        </section>
+    </main>
 
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4">
-                <!-- Gallery Item 1 -->
-                <a href="https://www.instagram.com/nefertiti_guzellik" target="_blank" class="group relative block overflow-hidden aspect-square reveal">
-                    <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Gallery 1" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
-                    <div class="gallery-overlay absolute inset-0 flex items-center justify-center">
-                        <i class="fab fa-instagram text-white text-3xl"></i>
-                    </div>
-                </a>
-                
-                <!-- Gallery Item 2 -->
-                <a href="https://www.instagram.com/nefertiti_guzellik" target="_blank" class="group relative block overflow-hidden aspect-square reveal" style="transition-delay: 100ms;">
-                    <img src="https://images.unsplash.com/photo-1596178065887-1198b6148b2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Gallery 2" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
-                    <div class="gallery-overlay absolute inset-0 flex items-center justify-center">
-                        <i class="fab fa-instagram text-white text-3xl"></i>
-                    </div>
-                </a>
+    <!-- ================= MODALS ================= -->
 
-                <!-- Gallery Item 3 -->
-                <a href="https://www.instagram.com/nefertiti_guzellik" target="_blank" class="group relative block overflow-hidden aspect-square reveal" style="transition-delay: 200ms;">
-                    <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Gallery 3" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
-                    <div class="gallery-overlay absolute inset-0 flex items-center justify-center">
-                        <i class="fab fa-instagram text-white text-3xl"></i>
-                    </div>
-                </a>
-
-                <!-- Gallery Item 4 -->
-                <a href="https://www.instagram.com/nefertiti_guzellik" target="_blank" class="group relative block overflow-hidden aspect-square reveal" style="transition-delay: 300ms;">
-                    <img src="https://images.unsplash.com/photo-1487412947132-26c5c1b19462?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Gallery 4" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
-                    <div class="gallery-overlay absolute inset-0 flex items-center justify-center">
-                        <i class="fab fa-instagram text-white text-3xl"></i>
-                    </div>
-                </a>
+    <!-- Filter Modal (Mobile Bottom Sheet Style) -->
+    <div id="filter-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm transition-opacity" onclick="if(event.target === this) toggleModal('filter-modal')">
+        <div class="absolute bottom-0 w-full bg-white rounded-t-3xl p-6 animate-slide-up max-h-[85vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold">Filtrele</h3>
+                <button onclick="toggleModal('filter-modal')" class="p-2 bg-gray-100 rounded-full"><i class="fa-solid fa-times"></i></button>
+            </div>
+            
+            <div class="space-y-6 pb-20">
+                <div>
+                    <label class="font-semibold block mb-2">Kategori</label>
+                    <select class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl"><option>Tümü</option><option>Pop</option><option>DJ</option></select>
+                </div>
+                <div>
+                    <label class="font-semibold block mb-2">Bütçe</label>
+                    <input type="range" class="w-full accent-brand-600">
+                    <div class="flex justify-between text-sm text-gray-500 mt-1"><span>₺1.000</span><span>₺100.000+</span></div>
+                </div>
+                <div>
+                    <label class="font-semibold block mb-2">Tarih</label>
+                    <input type="date" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-gray-500">
+                </div>
+                <button onclick="toggleModal('filter-modal')" class="w-full bg-brand-600 text-white py-4 rounded-xl font-bold text-lg shadow-lg mt-4">Sonuçları Gör (5)</button>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Contact / Footer Section -->
-    <footer id="contact" class="bg-nefertiti-dark text-white pt-24 pb-10 border-t border-gray-800">
-        <div class="container mx-auto px-4 lg:px-12">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
-                
-                <!-- Brand Info -->
-                <div class="reveal">
-                    <h3 class="text-3xl font-serif font-bold mb-6 tracking-wide">
-                        NEFERTİTİ
-                    </h3>
-                    <p class="text-gray-400 leading-relaxed mb-6">
-                        Güzelliğinizi uzman ellere bırakın. Her detayında kaliteyi hissedeceğiniz salonumuzda sizi ağırlamaktan mutluluk duyarız.
-                    </p>
-                    <div class="flex gap-4">
-                        <a href="https://www.instagram.com/nefertiti_guzellik" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-nefertiti-gold hover:text-black transition-colors duration-300">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-nefertiti-gold hover:text-black transition-colors duration-300">
-                            <i class="fab fa-facebook-f"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-nefertiti-gold hover:text-black transition-colors duration-300">
-                            <i class="fab fa-whatsapp"></i>
-                        </a>
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity" onclick="if(event.target === this) toggleModal('booking-modal')">
+        <div class="bg-white w-full max-w-md rounded-2xl p-6 md:p-8 relative animate-fade-in shadow-2xl">
+            <button onclick="toggleModal('booking-modal')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600"><i class="fa-solid fa-times text-xl"></i></button>
+            
+            <h3 class="text-2xl font-bold mb-1 text-gray-900">Teklif İste</h3>
+            <p class="text-gray-500 text-sm mb-6">Sanatçıya etkinlik detaylarını gönder.</p>
+
+            <form onsubmit="event.preventDefault(); alert('Teklifiniz başarıyla gönderildi!'); toggleModal('booking-modal');">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Tarih</label>
+                        <input type="date" required class="w-full border border-gray-300 rounded-lg p-3 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none transition">
                     </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Etkinlik Tipi</label>
+                        <select class="w-full border border-gray-300 rounded-lg p-3 outline-none bg-white">
+                            <option>Düğün</option>
+                            <option>Kurumsal</option>
+                            <option>Doğum Günü</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Mesaj / Detaylar</label>
+                        <textarea rows="3" class="w-full border border-gray-300 rounded-lg p-3 outline-none focus:border-brand-500 transition" placeholder="Mekan, süre ve özel istekler..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-accent-600 hover:bg-accent-700 text-white font-bold py-3.5 rounded-xl transition shadow-lg">
+                        Talebi Gönder
+                    </button>
                 </div>
-
-                <!-- Working Hours -->
-                <div class="reveal" style="transition-delay: 100ms;">
-                    <h4 class="text-xl font-bold mb-6 text-nefertiti-gold font-serif">Çalışma Saatleri</h4>
-                    <ul class="space-y-3 text-gray-400">
-                        <li class="flex justify-between border-b border-gray-800 pb-2">
-                            <span>Pazartesi - Cuma:</span>
-                            <span>09:00 - 19:30</span>
-                        </li>
-                        <li class="flex justify-between border-b border-gray-800 pb-2">
-                            <span>Cumartesi:</span>
-                            <span>09:00 - 19:30</span>
-                        </li>
-                        <li class="flex justify-between pb-2">
-                            <span>Pazar:</span>
-                            <span class="text-nefertiti-gold">Kapalı</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Contact Info -->
-                <div class="reveal" style="transition-delay: 200ms;">
-                    <h4 class="text-xl font-bold mb-6 text-nefertiti-gold font-serif">İletişim</h4>
-                    <ul class="space-y-4">
-                        <li class="flex items-start gap-4 text-gray-400 hover:text-nefertiti-gold transition cursor-pointer group">
-                            <i class="fas fa-map-marker-alt mt-1 group-hover:animate-bounce"></i>
-                            <span>Merkez Mahallesi, Güzellik Caddesi<br>No:1 Daire:5, İstanbul</span>
-                        </li>
-                        <li class="flex items-center gap-4 text-gray-400 hover:text-nefertiti-gold transition cursor-pointer">
-                            <i class="fas fa-phone-alt"></i>
-                            <span>+90 555 123 45 67</span>
-                        </li>
-                        <li class="flex items-center gap-4 text-gray-400 hover:text-nefertiti-gold transition cursor-pointer">
-                            <i class="fas fa-envelope"></i>
-                            <span>info@nefertitiguzellik.com</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Map Placeholder -->
-            <div class="w-full h-64 bg-gray-800 rounded-lg mb-10 overflow-hidden reveal opacity-50 hover:opacity-100 transition duration-500">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3008.9633698339308!2d28.974268676686016!3d41.04797687134261!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab7650656bd63%3A0x8ca058b28c20b6c3!2sNi%C5%9Fanta%C5%9F%C4%B1%2C%20%C5%9Ei%C5%9Fli%2F%C4%B0stanbul!5e0!3m2!1str!2str!4v1709400000000!5m2!1str!2str" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
-            </div>
-
-            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
-                <p>&copy; 2025 Nefertiti Güzellik Merkezi. Tüm hakları saklıdır.</p>
-            </div>
+            </form>
         </div>
-    </footer>
+    </div>
 
-    <!-- JavaScript Scripts -->
+    <!-- Login Modal -->
+    <div id="login-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) toggleModal('login-modal')">
+        <div class="bg-white w-full max-w-sm rounded-2xl p-8 relative animate-fade-in">
+            <h3 class="text-2xl font-bold mb-6 text-center">Giriş Yap</h3>
+            <div class="grid grid-cols-2 gap-3 mb-6">
+                <button class="flex items-center justify-center py-2.5 border border-gray-200 rounded-lg hover:bg-gray-50 transition"><i class="fa-brands fa-google mr-2 text-red-500"></i> Google</button>
+                <button class="flex items-center justify-center py-2.5 border border-gray-200 rounded-lg hover:bg-gray-50 transition"><i class="fa-brands fa-apple mr-2"></i> Apple</button>
+            </div>
+            <div class="text-center text-sm text-gray-400 mb-4 border-b border-gray-100 leading-[0.1em]"><span class="bg-white px-2">veya e-posta</span></div>
+            <input type="email" placeholder="E-posta" class="w-full mb-3 p-3 border border-gray-300 rounded-lg outline-none focus:border-brand-500">
+            <input type="password" placeholder="Şifre" class="w-full mb-6 p-3 border border-gray-300 rounded-lg outline-none focus:border-brand-500">
+            <button class="w-full bg-brand-600 text-white font-bold py-3 rounded-xl hover:bg-brand-700 transition" onclick="toggleModal('login-modal'); router('home'); alert('Giriş başarılı (Demo)');">Giriş Yap</button>
+        </div>
+    </div>
+
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
     <script>
-        // --- Loader Logic ---
-        window.addEventListener('load', () => {
-            const loader = document.getElementById('loader');
-            setTimeout(() => {
-                loader.style.opacity = '0';
-                setTimeout(() => {
-                    loader.style.display = 'none';
-                }, 500);
-            }, 1500); // 1.5 saniye bekle
-        });
-
-        // --- Navbar Scroll Effect ---
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('bg-nefertiti-dark', 'shadow-md', 'py-4');
-                navbar.classList.remove('bg-transparent', 'py-6');
-            } else {
-                navbar.classList.add('bg-transparent', 'py-6');
-                navbar.classList.remove('bg-nefertiti-dark', 'shadow-md', 'py-4');
+        // --- DATA ---
+        const artists = [
+            {
+                id: 1,
+                name: "Melis & The Band",
+                category: "Caz & Pop",
+                location: "İstanbul, Kadıköy",
+                price: 15000,
+                rating: 4.9,
+                image: "https://images.unsplash.com/photo-1516280440614-6697288d5d38?auto=format&fit=crop&q=80&w=800",
+                desc: "10 yıllık sahne tecrübesiyle, caz standartlarından güncel pop hitlerine uzanan geniş bir repertuvar sunuyoruz.",
+                tags: ["Kendi Ekipmanı Var", "Düğün", "Trio"],
+                tech: "2x Top Hoparlör, 1x Subbass, 4 Kanal Mixer gereklidir. Işık sistemi opsiyoneldir.",
+                packages: [
+                    { name: "Akustik Trio", price: 15000, detail: "Gitar, Vokal, Saksafon - 2 Saat" },
+                    { name: "Full Band", price: 25000, detail: "Davul, Bas, Gitar, Klavye, Vokal - 3 Saat" }
+                ]
+            },
+            {
+                id: 2,
+                name: "DJ Kaan Solak",
+                category: "DJ & Elektronik",
+                location: "İzmir, Çeşme",
+                price: 8000,
+                rating: 4.8,
+                image: "https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?auto=format&fit=crop&q=80&w=800",
+                desc: "After party ve düğünler için yüksek enerjili setler. House, Disco ve 90'lar Türkçe Pop.",
+                tags: ["Setup Dahil", "After Party"],
+                tech: "Pioneer Nexus 2 Setup kendime ait. Mekan ses sistemi yeterli olmalı.",
+                packages: [
+                    { name: "Standart DJ Set", price: 8000, detail: "4 Saat Performans" }
+                ]
+            },
+            {
+                id: 3,
+                name: "Grup Anadolu",
+                category: "Türk Halk Müziği",
+                location: "Ankara",
+                price: 12500,
+                rating: 4.7,
+                image: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&q=80&w=800",
+                desc: "Anadolu'nun her yöresinden ezgilerle etkinliklerinize renk katıyoruz.",
+                tags: ["Sıra Gecesi", "Kına"],
+                tech: "Standart ses sistemi yeterlidir.",
+                packages: [
+                    { name: "Sıra Gecesi Ekibi", price: 12500, detail: "4 Müzisyen + Çiğ Köfte Şovu" }
+                ]
+            },
+            {
+                id: 4,
+                name: "Klasik Quartet",
+                category: "Klasik Müzik",
+                location: "İstanbul, Beşiktaş",
+                price: 10000,
+                rating: 5.0,
+                image: "https://images.unsplash.com/photo-1558584673-c834fb1cc3ca?auto=format&fit=crop&q=80&w=800",
+                desc: "Karşılama ve kokteyl için şık klasik müzik dinletisi.",
+                tags: ["Kokteyl", "Akustik"],
+                tech: "Akustik performans, ses sistemi gerektirmez (kapalı alan).",
+                packages: [
+                    { name: "Karşılama", price: 10000, detail: "1 Saat Keman & Çello" }
+                ]
             }
-        });
+        ];
 
-        // --- Mobile Menu Toggle ---
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const closeMenuBtn = document.getElementById('close-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
+        const categories = [
+            { name: "Pop Müzik", icon: "fa-microphone" },
+            { name: "Rock Grubu", icon: "fa-guitar" },
+            { name: "DJ & Parti", icon: "fa-compact-disc" },
+            { name: "Caz & Blues", icon: "fa-music" },
+            { name: "Klasik", icon: "fa-violin" },
+            { name: "Halk Müziği", icon: "fa-drum" }
+        ];
 
-        function toggleMenu() {
-            const isClosed = mobileMenu.classList.contains('translate-x-full');
-            if (isClosed) {
-                mobileMenu.classList.remove('translate-x-full');
+        // --- CORE FUNCTIONS ---
+
+        function init() {
+            renderCategories();
+            renderCardList('featured-artists', artists); // Landing
+            renderCardList('search-results-grid', artists); // Search Page
+        }
+
+        // Router Logic
+        function router(pageId) {
+            // Hide all sections
+            document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('block'));
+            
+            // Show target
+            const target = document.getElementById(`view-${pageId}`);
+            if(target) {
+                target.classList.remove('hidden');
+                target.classList.add('block');
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Render Artist Cards
+        function renderCardList(containerId, data) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = data.map(artist => `
+                <div onclick="openProfile(${artist.id})" class="group bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer h-full flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="${artist.image}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="${artist.name}">
+                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-md text-xs font-bold shadow-sm flex items-center gap-1">
+                            <i class="fa-solid fa-star text-yellow-400"></i> ${artist.rating}
+                        </div>
+                        <div class="absolute bottom-3 left-3 bg-brand-600 text-white text-xs font-bold px-2 py-1 rounded-md shadow-sm">
+                            ${artist.category}
+                        </div>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="font-bold text-lg text-gray-900 mb-1">${artist.name}</h3>
+                        <div class="text-sm text-gray-500 mb-3 flex items-center gap-1"><i class="fa-solid fa-location-dot"></i> ${artist.location}</div>
+                        <div class="flex flex-wrap gap-1 mb-4">
+                            ${artist.tags.slice(0,2).map(t => `<span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded border border-gray-200">${t}</span>`).join('')}
+                        </div>
+                        <div class="mt-auto pt-4 border-t border-gray-50 flex justify-between items-center">
+                            <span class="text-xs text-gray-400">Başlangıç</span>
+                            <span class="text-brand-600 font-bold text-lg">₺${artist.price.toLocaleString()}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Categories
+        function renderCategories() {
+            const container = document.getElementById('category-list');
+            container.innerHTML = categories.map(cat => `
+                <div onclick="router('search')" class="flex-shrink-0 flex flex-col items-center justify-center w-28 h-28 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md cursor-pointer transition gap-3 group">
+                    <div class="w-10 h-10 bg-brand-50 text-brand-600 rounded-full flex items-center justify-center text-lg group-hover:bg-brand-600 group-hover:text-white transition">
+                        <i class="fa-solid ${cat.icon}"></i>
+                    </div>
+                    <span class="text-sm font-semibold text-gray-700 text-center">${cat.name}</span>
+                </div>
+            `).join('');
+        }
+
+        // Open Profile
+        function openProfile(id) {
+            const artist = artists.find(a => a.id === id);
+            if(!artist) return;
+
+            // Populate DOM
+            document.getElementById('p-image').src = artist.image;
+            document.getElementById('p-name').textContent = artist.name;
+            document.getElementById('p-category').textContent = artist.category;
+            document.getElementById('p-location').textContent = artist.location;
+            document.getElementById('p-rating').textContent = artist.rating;
+            document.getElementById('p-rating-big').textContent = artist.rating;
+            document.getElementById('p-desc').textContent = artist.desc;
+            document.getElementById('p-tech').textContent = artist.tech;
+            
+            // Prices
+            const formattedPrice = `₺${artist.price.toLocaleString()}`;
+            document.getElementById('p-price-desktop').textContent = formattedPrice;
+            document.getElementById('p-price-mobile').textContent = formattedPrice;
+
+            // Tags
+            document.getElementById('p-tags').innerHTML = artist.tags.map(t => 
+                `<span class="flex items-center gap-1 bg-green-50 text-green-700 px-3 py-1 rounded-full text-sm font-medium border border-green-100"><i class="fa-solid fa-check"></i> ${t}</span>`
+            ).join('');
+
+            // Packages
+            document.getElementById('tab-packages').innerHTML = artist.packages.map(pkg => `
+                <div class="border border-gray-200 rounded-xl p-5 mb-3 hover:border-brand-200 hover:bg-brand-50/30 transition">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-gray-900">${pkg.name}</h4>
+                        <span class="font-bold text-brand-600">₺${pkg.price.toLocaleString()}</span>
+                    </div>
+                    <p class="text-sm text-gray-600">${pkg.detail}</p>
+                    <button onclick="toggleModal('booking-modal')" class="mt-3 w-full border border-brand-200 text-brand-600 text-sm font-semibold py-2 rounded-lg hover:bg-brand-600 hover:text-white transition">Seç</button>
+                </div>
+            `).join('');
+
+            // Reset Tab
+            switchTab('about');
+            router('profile');
+        }
+
+        // Tab Logic
+        function switchTab(tabName) {
+            // Buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.innerText.toLowerCase().includes({about:'hakkında', packages:'paketler', tech:'teknik', reviews:'yorumlar'}[tabName])) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Content
+            ['about', 'packages', 'tech', 'reviews'].forEach(t => {
+                const el = document.getElementById(`tab-${t}`);
+                if(t === tabName) {
+                    el.classList.remove('hidden');
+                    el.classList.add('block');
+                } else {
+                    el.classList.add('hidden');
+                    el.classList.remove('block');
+                }
+            });
+        }
+
+        // Modal Logic
+        function toggleModal(id) {
+            const el = document.getElementById(id);
+            if(el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
             } else {
-                mobileMenu.classList.add('translate-x-full');
+                el.classList.add('hidden');
             }
         }
 
-        mobileMenuBtn.addEventListener('click', toggleMenu);
-        closeMenuBtn.addEventListener('click', toggleMenu);
+        // Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if(menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                menu.classList.add('flex');
+                document.body.style.overflow = 'hidden'; // Prevent scroll
+            } else {
+                menu.classList.add('hidden');
+                menu.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+        }
 
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', toggleMenu);
-        });
-
-        // --- Scroll Reveal Animation ---
-        const reveals = document.querySelectorAll('.reveal');
-
-        const revealOnScroll = () => {
-            const windowHeight = window.innerHeight;
-            const elementVisible = 150;
-
-            reveals.forEach((reveal) => {
-                const elementTop = reveal.getBoundingClientRect().top;
-                if (elementTop < windowHeight - elementVisible) {
-                    reveal.classList.add('active');
-                }
-            });
-        };
-
-        window.addEventListener('scroll', revealOnScroll);
-        // Trigger once on load
-        revealOnScroll();
+        // Init
+        init();
 
     </script>
 </body>
